@@ -61,15 +61,6 @@
             color: #ff4081;
             margin-top: 5px;
         }
-        
-        /* Hidden Letters Button */
-        .hidden-letters-btn {
-            display: none;
-            background: linear-gradient(135deg, #ffd700, #ffaa00);
-            color: #5a0033;
-            border: 2px solid #ffcdd2;
-            margin: 20px auto;
-        }
     </style>
 </head>
 <body>
@@ -119,7 +110,7 @@
         </div>
         
         <!-- Hidden Letters Button (Appears when unlocked) -->
-        <button class="nav-btn hidden-letters-btn" id="hiddenLettersBtn" onclick="goToHiddenLetters()">
+        <button class="nav-btn" id="hiddenLettersBtn" onclick="goToHiddenLetters()">
             <span class="btn-icon">📜</span> Secret Letters Unlocked!
         </button>
         
@@ -386,7 +377,11 @@
                 
                 // Redirect to the corresponding day page
                 setTimeout(() => {
-                    window.location.href = `${currentDay}-day.html`;
+                    // Fix for Valentine's Day - file has different name
+                    const targetPage = currentDay === 'valentine' 
+                        ? 'valentines-day.html' 
+                        : `${currentDay}-day.html`;
+                    window.location.href = targetPage;
                 }, 1500);
             } else {
                 errorElement.style.color = "#ff4081";
@@ -455,12 +450,21 @@
             const count = collected.length;
             const hiddenLettersBtn = document.getElementById('hiddenLettersBtn');
             
-            if (count >= 4) {
-                hiddenLettersBtn.style.display = 'flex';
-                if (count === 8) {
-                    hiddenLettersBtn.innerHTML = '<span class="btn-icon">📜</span> Both Secret Letters Unlocked!';
+            if (hiddenLettersBtn) {
+                if (count >= 4) {
+                    hiddenLettersBtn.style.display = 'flex';
+                    // Force it to be visible
+                    hiddenLettersBtn.style.visibility = 'visible';
+                    hiddenLettersBtn.style.opacity = '1';
+                    
+                    if (count === 8) {
+                        hiddenLettersBtn.innerHTML = '<span class="btn-icon">📜</span> Both Secret Letters Unlocked!';
+                    } else {
+                        hiddenLettersBtn.innerHTML = '<span class="btn-icon">📜</span> Secret Letter #1 Unlocked!';
+                    }
                 } else {
-                    hiddenLettersBtn.innerHTML = '<span class="btn-icon">📜</span> Secret Letter #1 Unlocked!';
+                    // Hide button if not enough hearts
+                    hiddenLettersBtn.style.display = 'none';
                 }
             }
         }
@@ -472,8 +476,10 @@
             if (count >= 4 && count < 8) {
                 window.location.href = 'hidden-letter1.html';
             } else if (count === 8) {
-                // Create selection page or go to first hidden letter
-                window.location.href = 'hidden-letter1.html';
+                // Go to second hidden letter when all 8 hearts are collected
+                window.location.href = 'hidden-letter2.html';
+            } else {
+                alert("You need to collect at least 4 hearts to unlock secret letters!");
             }
         }
         
