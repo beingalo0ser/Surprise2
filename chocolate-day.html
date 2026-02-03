@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolate Day Letter 🍫</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .chat-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .chat-heart {
+            position: absolute;
+            color: rgba(141, 110, 99, 0.1);
+            font-size: 20px;
+            animation: heartFloat 25s linear infinite;
+        }
+        
+        .collection-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #8d6e63, #6d4c41);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            z-index: 1001;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: messagePop 0.5s ease;
+        }
+        
+        .chocolate-special {
+            background: rgba(141, 110, 99, 0.1);
+            border-left: 4px solid #8d6e63;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-background" id="chatHearts"></div>
+    <div class="collection-message" id="collectionMessage">
+        <div style="font-size: 2em; margin-bottom: 10px;">💖</div>
+        <h3>Heart Piece Collected!</h3>
+        <p>Chocolate Day heart added to your collection!</p>
+    </div>
+    
+    <div class="chat-container fade-in">
+        
+        <div class="system-bubble">
+            🍫 February 9, 2026 • Chocolate Day 🍫
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                My Sweetheart, My Delicious Soulmate...
+            </div>
+            <div class="message-time">Sweetly • Today</div>
+            
+            <div class="love-note-trigger" style="top: -15px; right: -20px;" 
+                 onclick="openLoveNote('note1')">
+                💌
+            </div>
+        </div>
+        
+        <div class="message-bubble message-left">
+            <div class="message-content">
+                <em>Your love is the sweetest thing I've ever known...</em>
+            </div>
+            <div class="message-time">My heart • Melting</div>
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                Just as chocolate melts and spreads its sweetness, thoughts of you melt my heart and spread warmth through my entire being. You are the sweetness that makes life delicious, the special treat I look forward to in every moment.
+            </div>
+            <div class="message-time">With sweetness</div>
+            
+            <div class="love-note-trigger" style="top: 40%; left: -25px;" 
+                 onclick="openLoveNote('note2')">
+                💝
+            </div>
+        </div>
+        
+        <div class="chocolate-special">
+            You make even the simplest moments taste extraordinary to my soul.
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                Our connection is like the finest chocolate - rich, deep, complex, and becoming more wonderful with time. Each layer reveals new depths, new flavors, new reasons to savor every shared thought and exchanged word.
+            </div>
+            <div class="message-time">Richly • Deeply</div>
+            
+            <div class="love-note-trigger" style="bottom: -15px; right: -20px;" 
+                 onclick="openLoveNote('note3')">
+                📝
+            </div>
+        </div>
+        
+        <div class="message-bubble message-left">
+            <div class="message-content">
+                <em>Like dark chocolate after a long day - Your love is exactly what my soul needs...</em>
+            </div>
+            <div class="message-time">Comforted • Always</div>
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                I promise to always be your chocolate - sweet when you need sweetness, strong when you need strength, and always there to make your spiritual journey a little more delightful.
+            </div>
+            <div class="message-time">Promise made • Forever kept</div>
+        </div>
+        
+        <div class="hidden-letter-access" id="hiddenLetterAccess">
+            <h3>🎉 You Found All Love Notes! 🎉</h3>
+            <p>You've collected a Chocolate Day Heart Piece! ❤️</p>
+            <button class="nav-btn" onclick="collectHeartPiece()">
+                <span class="btn-icon">💖</span> Collect Heart Piece
+            </button>
+        </div>
+        
+        <div class="chat-navigation">
+            <button class="nav-btn" onclick="window.location.href='calendar.html'">
+                <span class="btn-icon">📅</span> Back to Calendar
+            </button>
+            <button class="nav-btn" onclick="window.print()">
+                <span class="btn-icon">🖨️</span> Save This Letter
+            </button>
+        </div>
+        
+    </div>
+    
+    <!-- Love Note Modals -->
+    <div class="love-note-modal" id="note1">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">💌 Sweetness Personified</div>
+                <button class="close-note" onclick="closeLoveNote('note1')">×</button>
+            </div>
+            <div class="note-body">
+                <p>You are sweetness personified. Not the artificial kind that fades quickly, but the deep, rich sweetness that lingers on the soul, that becomes part of who you are.</p>
+                <p>Your kindness is sweet. Your laughter is sweet. Your very presence sweetens my existence.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note2">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">💝 Layers of Flavor</div>
+                <button class="close-note" onclick="closeLoveNote('note2')">×</button>
+            </div>
+            <div class="note-body">
+                <p>Like the most complex chocolate, you have layers I'm still discovering. Just when I think I know all your flavors, you reveal another depth, another nuance, another reason to fall more deeply in love.</p>
+                <p>I love that I'll spend a lifetime discovering all your layers.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note3">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">📝 Comfort Food</div>
+                <button class="close-note" onclick="closeLoveNote('note3')">×</button>
+            </div>
+            <div class="note-body">
+                <p>You're my comfort food for the soul. When the world feels too heavy, thoughts of you are the sweetness that lightens the load. When I'm tired, your spirit is the energy that renews me.</p>
+                <p>You're what I crave when my soul is hungry for connection.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-info">
+            <span class="notes-found">Love Notes: <span id="notesCount">0</span>/3</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        <div class="heart-collection">
+            <span class="heart-piece" id="heartPiece">💖</span>
+        </div>
+    </div>
+
+    <script>
+        let foundNotes = new Set();
+        const totalNotes = 3;
+        const currentDay = 'chocolate';
+        
+        function openLoveNote(noteId) {
+            const modal = document.getElementById(noteId);
+            if (!modal) return;
+            
+            if (!foundNotes.has(noteId)) {
+                foundNotes.add(noteId);
+                updateProgress();
+                localStorage.setItem(`${currentDay}Notes`, JSON.stringify(Array.from(foundNotes)));
+                
+                const trigger = document.querySelector(`[onclick="openLoveNote('${noteId}')"]`);
+                if (trigger) {
+                    trigger.classList.add('note-found');
+                    setTimeout(() => trigger.classList.remove('note-found'), 800);
+                }
+                
+                if (foundNotes.size === totalNotes) {
+                    showHiddenLetterAccess();
+                }
+            }
+            
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.style.opacity = '1';
+            }, 10);
+        }
+        
+        function closeLoveNote(noteId) {
+            const modal = document.getElementById(noteId);
+            if (!modal) return;
+            
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+        
+        function updateProgress() {
+            const count = foundNotes.size;
+            const percentage = (count / totalNotes) * 100;
+            
+            document.getElementById('notesCount').textContent = count;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+        }
+        
+        function showHiddenLetterAccess() {
+            const accessDiv = document.getElementById('hiddenLetterAccess');
+            accessDiv.style.display = 'block';
+            accessDiv.style.animation = 'fadeIn 0.8s ease';
+        }
+        
+        function collectHeartPiece() {
+            let collected = JSON.parse(localStorage.getItem('collectedHearts') || '[]');
+            if (!collected.includes(currentDay)) {
+                collected.push(currentDay);
+                localStorage.setItem('collectedHearts', JSON.stringify(collected));
+            }
+            localStorage.setItem(`${currentDay}Completed`, 'true');
+            
+            const message = document.getElementById('collectionMessage');
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 2000);
+            
+            const button = document.querySelector('[onclick="collectHeartPiece()"]');
+            button.innerHTML = '<span class="btn-icon">✅</span> Collected!';
+            button.disabled = true;
+            button.style.opacity = '0.7';
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedNotes = localStorage.getItem(`${currentDay}Notes`);
+            if (savedNotes) {
+                const notesArray = JSON.parse(savedNotes);
+                notesArray.forEach(noteId => foundNotes.add(noteId));
+            }
+            
+            updateProgress();
+            
+            if (localStorage.getItem(`${currentDay}Completed`) === 'true') {
+                const button = document.querySelector('[onclick="collectHeartPiece()"]');
+                button.innerHTML = '<span class="btn-icon">✅</span> Collected!';
+                button.disabled = true;
+                button.style.opacity = '0.7';
+                showHiddenLetterAccess();
+            }
+            
+            document.querySelectorAll('.love-note-modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        const noteId = this.id;
+                        closeLoveNote(noteId);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

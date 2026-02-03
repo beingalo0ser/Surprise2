@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise Day Letter 🤝</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .chat-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .chat-heart {
+            position: absolute;
+            color: rgba(123, 31, 162, 0.1);
+            font-size: 20px;
+            animation: heartFloat 25s linear infinite;
+        }
+        
+        .collection-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #7b1fa2, #6a1b9a);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            z-index: 1001;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: messagePop 0.5s ease;
+        }
+        
+        .promise-item {
+            background: rgba(123, 31, 162, 0.1);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 3px solid #7b1fa2;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-background" id="chatHearts"></div>
+    <div class="collection-message" id="collectionMessage">
+        <div style="font-size: 2em; margin-bottom: 10px;">💖</div>
+        <h3>Heart Piece Collected!</h3>
+        <p>Promise Day heart added to your collection!</p>
+    </div>
+    
+    <div class="chat-container fade-in">
+        
+        <div class="system-bubble">
+            🤝 February 11, 2026 • Promise Day 🤝
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                My Eternal Love, My Forever Promise...
+            </div>
+            <div class="message-time">Forever • Today</div>
+            
+            <div class="love-note-trigger" style="top: -15px; right: -20px;" 
+                 onclick="openLoveNote('note1')">
+                💌
+            </div>
+        </div>
+        
+        <div class="message-bubble message-left">
+            <div class="message-content">
+                <em>Your promises aren't just words - they're vows written on my soul...</em>
+            </div>
+            <div class="message-time">My soul • Engraved</div>
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                On this Promise Day, I want to renew all my promises to you. Not because the old ones have faded, but because my love for you has grown so profoundly that these promises need to be affirmed again, with even deeper conviction.
+            </div>
+            <div class="message-time">With conviction</div>
+            
+            <div class="love-note-trigger" style="top: 40%; left: -25px;" 
+                 onclick="openLoveNote('note2')">
+                💝
+            </div>
+        </div>
+        
+        <!-- Promises List -->
+        <div class="system-bubble" style="background: rgba(123, 31, 162, 0.1); color: #7b1fa2;">
+            My Promises to You:
+        </div>
+        
+        <div class="promise-item">
+            <strong>❤️ I promise</strong> to love you even when love requires patience and understanding.
+        </div>
+        
+        <div class="promise-item">
+            <strong>👂 I promise</strong> to truly listen, even to what remains unspoken between us.
+        </div>
+        
+        <div class="promise-item">
+            <strong>🌱 I promise</strong> to grow spiritually with you, not away from you.
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                These aren't just words, my love. They're commitments from the deepest chambers of my soul. They're the foundation upon which I want to build our forever connection.
+            </div>
+            <div class="message-time">From my soul</div>
+            
+            <div class="love-note-trigger" style="bottom: -15px; right: -20px;" 
+                 onclick="openLoveNote('note3')">
+                📝
+            </div>
+        </div>
+        
+        <div class="message-bubble message-left">
+            <div class="message-content">
+                <em>Every promise we make feels like another brick in the foundation of our forever...</em>
+            </div>
+            <div class="message-time">Our foundation • Strong</div>
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                Every promise I make to you comes from a place of pure love and absolute certainty. Certainty that your soul is my counterpart, my spiritual partner, my forever connection.
+            </div>
+            <div class="message-time">With certainty</div>
+            
+            <div class="love-note-trigger" style="top: 30%; left: -25px;" 
+                 onclick="openLoveNote('note4')">
+                🌟
+            </div>
+        </div>
+        
+        <div class="system-bubble" style="background: linear-gradient(135deg, #7b1fa2, #9c27b0); color: white;">
+            My greatest promise is to love you through all of life's seasons and distances.
+        </div>
+        
+        <div class="hidden-letter-access" id="hiddenLetterAccess">
+            <h3>🎉 You Found All Love Notes! 🎉</h3>
+            <p>You've collected a Promise Day Heart Piece! ❤️</p>
+            <button class="nav-btn" onclick="collectHeartPiece()">
+                <span class="btn-icon">💖</span> Collect Heart Piece
+            </button>
+        </div>
+        
+        <div class="chat-navigation">
+            <button class="nav-btn" onclick="window.location.href='calendar.html'">
+                <span class="btn-icon">📅</span> Back to Calendar
+            </button>
+            <button class="nav-btn" onclick="window.print()">
+                <span class="btn-icon">🖨️</span> Save This Letter
+            </button>
+        </div>
+        
+    </div>
+    
+    <!-- Love Note Modals -->
+    <div class="love-note-modal" id="note1">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">💌 Promises Kept</div>
+                <button class="close-note" onclick="closeLoveNote('note1')">×</button>
+            </div>
+            <div class="note-body">
+                <p>Promises aren't just about the future. They're about every moment between now and then. They're about showing up, being present, choosing love when it's easy and when it's hard.</p>
+                <p>Every day I keep my promises to you is a day I choose our forever.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note2">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">💝 Growing Together</div>
+                <button class="close-note" onclick="closeLoveNote('note2')">×</button>
+            </div>
+            <div class="note-body">
+                <p>I promise to grow with you, not just alongside you. To let our connection change me, shape me, make me better. To evolve together rather than apart.</p>
+                <p>Your growth inspires mine. Your becoming calls to my becoming.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note3">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">📝 Unspoken Words</div>
+                <button class="close-note" onclick="closeLoveNote('note3')">×</button>
+            </div>
+            <div class="note-body">
+                <p>I promise to listen to your silences as carefully as your words. To hear what you don't say, to understand what you can't express, to be present for what remains unspoken.</p>
+                <p>Sometimes the most important things are said in the spaces between words.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note4">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">🌟 Through Seasons</div>
+                <button class="close-note" onclick="closeLoveNote('note4')">×</button>
+            </div>
+            <div class="note-body">
+                <p>I promise to love you through all seasons - through the spring of new beginnings, the summer of passion, the autumn of change, and the winter of reflection.</p>
+                <p>Each season will reveal new layers of our love, new reasons to promise again.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-info">
+            <span class="notes-found">Love Notes: <span id="notesCount">0</span>/4</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        <div class="heart-collection">
+            <span class="heart-piece" id="heartPiece">💖</span>
+        </div>
+    </div>
+
+    <script>
+        let foundNotes = new Set();
+        const totalNotes = 4;
+        const currentDay = 'promise';
+        
+        function openLoveNote(noteId) {
+            const modal = document.getElementById(noteId);
+            if (!modal) return;
+            
+            if (!foundNotes.has(noteId)) {
+                foundNotes.add(noteId);
+                updateProgress();
+                localStorage.setItem(`${currentDay}Notes`, JSON.stringify(Array.from(foundNotes)));
+                
+                const trigger = document.querySelector(`[onclick="openLoveNote('${noteId}')"]`);
+                if (trigger) {
+                    trigger.classList.add('note-found');
+                    setTimeout(() => trigger.classList.remove('note-found'), 800);
+                }
+                
+                if (foundNotes.size === totalNotes) {
+                    showHiddenLetterAccess();
+                }
+            }
+            
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.style.opacity = '1';
+            }, 10);
+        }
+        
+        function closeLoveNote(noteId) {
+            const modal = document.getElementById(noteId);
+            if (!modal) return;
+            
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+        
+        function updateProgress() {
+            const count = foundNotes.size;
+            const percentage = (count / totalNotes) * 100;
+            
+            document.getElementById('notesCount').textContent = count;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+        }
+        
+        function showHiddenLetterAccess() {
+            const accessDiv = document.getElementById('hiddenLetterAccess');
+            accessDiv.style.display = 'block';
+            accessDiv.style.animation = 'fadeIn 0.8s ease';
+        }
+        
+        function collectHeartPiece() {
+            let collected = JSON.parse(localStorage.getItem('collectedHearts') || '[]');
+            if (!collected.includes(currentDay)) {
+                collected.push(currentDay);
+                localStorage.setItem('collectedHearts', JSON.stringify(collected));
+            }
+            localStorage.setItem(`${currentDay}Completed`, 'true');
+            
+            const message = document.getElementById('collectionMessage');
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 2000);
+            
+            const button = document.querySelector('[onclick="collectHeartPiece()"]');
+            button.innerHTML = '<span class="btn-icon">✅</span> Collected!';
+            button.disabled = true;
+            button.style.opacity = '0.7';
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedNotes = localStorage.getItem(`${currentDay}Notes`);
+            if (savedNotes) {
+                const notesArray = JSON.parse(savedNotes);
+                notesArray.forEach(noteId => foundNotes.add(noteId));
+            }
+            
+            updateProgress();
+            
+            if (localStorage.getItem(`${currentDay}Completed`) === 'true') {
+                const button = document.querySelector('[onclick="collectHeartPiece()"]');
+                button.innerHTML = '<span class="btn-icon">✅</span> Collected!';
+                button.disabled = true;
+                button.style.opacity = '0.7';
+                showHiddenLetterAccess();
+            }
+            
+            document.querySelectorAll('.love-note-modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        const noteId = this.id;
+                        closeLoveNote(noteId);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

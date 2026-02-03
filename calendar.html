@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar of Love ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .calendar-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .calendar-heart {
+            position: absolute;
+            color: rgba(219, 0, 91, 0.08);
+            font-size: 20px;
+            animation: calendarFloat 25s linear infinite;
+        }
+        
+        @keyframes calendarFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.2;
+            }
+            90% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Enhanced Calendar Styles */
+        .calendar-day {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .day-completed {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5em;
+            opacity: 0.7;
+        }
+        
+        .notes-progress {
+            font-size: 0.8em;
+            color: #ff4081;
+            margin-top: 5px;
+        }
+        
+        /* Hidden Letters Button */
+        .hidden-letters-btn {
+            display: none;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            color: #5a0033;
+            border: 2px solid #ffcdd2;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Calendar Background -->
+    <div class="calendar-background" id="calendarHearts"></div>
+    
+    <!-- Calendar Container -->
+    <div class="calendar-container fade-in">
+        <div class="calendar-header">
+            <h1>❤️ A Small Valentine Week's Gift for You ❤️</h1>
+            <p class="calendar-subtitle">Each Day Holds A Secret Love Letter</p>
+            <div class="love-count">
+                <span>❤️</span>
+                <span>8 Days of Love</span>
+                <span>❤️</span>
+            </div>
+        </div>
+        
+        <!-- Global Progress -->
+        <div class="calendar-progress">
+            <h3>💖 Hidden Letters Progress</h3>
+            <div class="progress-text">Collect all 8 heart pieces to unlock secret letters!</div>
+            
+            <div class="progress-hearts">
+                <div class="progress-heart" data-day="rose">🌹</div>
+                <div class="progress-heart" data-day="propose">💍</div>
+                <div class="progress-heart" data-day="chocolate">🍫</div>
+                <div class="progress-heart" data-day="teddy">🧸</div>
+                <div class="progress-heart" data-day="promise">🤝</div>
+                <div class="progress-heart" data-day="hug">🤗</div>
+                <div class="progress-heart" data-day="kiss">💋</div>
+                <div class="progress-heart" data-day="valentine">💘</div>
+            </div>
+            
+            <div class="hidden-letter-progress">
+                <div class="progress-text">
+                    Collected: <span id="collectedCount">0</span>/8 Heart Pieces
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="globalProgressFill" style="width: 0%"></div>
+                </div>
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                    Unlock at 4 pieces: Secret Letter #1<br>
+                    Unlock at 8 pieces: Secret Letter #2
+                </p>
+            </div>
+        </div>
+        
+        <!-- Hidden Letters Button (Appears when unlocked) -->
+        <button class="nav-btn hidden-letters-btn" id="hiddenLettersBtn" onclick="goToHiddenLetters()">
+            <span class="btn-icon">📜</span> Secret Letters Unlocked!
+        </button>
+        
+        <!-- Calendar Grid -->
+        <div class="calendar-grid-romantic">
+            <!-- Day 1: Rose Day -->
+            <div class="calendar-day" onclick="openDayPassword('rose')">
+                <div class="day-number">1</div>
+                <div class="day-content">
+                    <h3>🌹 Rose Day</h3>
+                    <p class="day-date">February 7</p>
+                    <div class="notes-progress" id="rose-progress">Notes: 0/4</div>
+                    <div class="day-status">
+                        <span>🔒</span>
+                        <span>Protected with love</span>
+                    </div>
+                </div>
+                <div class="day-completed" id="rose-completed"></div>
+            </div>
+            
+            <!-- Day 2: Propose Day -->
+            <div class="calendar-day" onclick="openDayPassword('propose')">
+                <div class="day-number">2</div>
+                <div class="day-content">
+                    <h3>💍 Propose Day</h3>
+                    <p class="day-date">February 8</p>
+                    <div class="notes-progress" id="propose-progress">Notes: 0/4</div>
+                    <div class="day-status">
+                        <span>🔒</span>
+                        <span>Protected with love</span>
+                    </div>
+                </div>
+                <div class="day-completed" id="propose-completed"></div>
+            </div>
+            
+            <!-- Day 3: Chocolate Day -->
+            <div class="calendar-day" onclick="openDayPassword('chocolate')">
+                <div class="day-number">3</div>
+                <div class="day-content">
+                    <h3>🍫 Chocolate Day</h3>
+                    <p class="day-date">February 9</p>
+                    <div class="notes-progress" id="chocolate-progress">Notes: 0/3</div>
+                    <div class="day-status">
+                        <span>🔒</span>
+                        <span>Protected with love</span>
+                    </div>
+                </div>
+                <div class="day-completed" id="chocolate-completed"></div>
+            </div>
+            
+            <!-- Day 4: Teddy Day -->
+            <div class="calendar-day" onclick="openDayPassword('teddy')">
+                <div class="day-number">4</div>
+                <div class="day-content">
+                    <h3>🧸 Teddy Day</h3>
+                    <p class="day-date">February 10</p>
+                    <div class="notes-progress" id="teddy-progress">Notes: 0/3</div>
+                    <div class="day-status">
+                        <span>🔒</span>
+                        <span>Protected with love</span>
+                    </div>
+                </div>
+                <div class="day-completed" id="teddy-completed"></div>
+            </div>
+            
+            <!-- Day 5: Promise Day -->
+            <div class="calendar-day" onclick="openDayPassword('promise')">
+                <div class="day-number">5</div>
+                <div class="day-content">
+                    <h3>🤝 Promise Day</h3>
+                    <p class="day-date">February 11</p>
+                    <div class="notes-progress" id="promise-progress">Notes: 0/4</div>
+                    <div class="day-status">
+                        <span>🔒</span>
+                        <span>Protected with love</span>
+                    </div>
+                </div>
+                <div class="day-completed" id="promise-completed"></div>
+            </div>
+            
+            <!-- Day 6: Hug Day -->
+            <div class="calendar-day" onclick="openDayPassword('hug')">
+                <div class="day-number">6</div>
+                <div class="day-content">
+                    <h3>🤗 Hug Day</h3>
+                    <p class="day-date">February 12</p>
+                    <div class="notes-progress" id="hug-progress">Notes: 0/3</div>
+                    <div class="day-status">
+                        <span>🔒</span>
+                        <span>Protected with love</span>
+                    </div>
+                </div>
+                <div class="day-completed" id="hug-completed"></div>
+            </div>
+            
+            <!-- Day 7: Kiss Day -->
+            <div class="calendar-day" onclick="openDayPassword('kiss')">
+                <div class="day-number">7</div>
+                <div class="day-content">
+                    <h3>💋 Kiss Day</h3>
+                    <p class="day-date">February 13</p>
+                    <div class="notes-progress" id="kiss-progress">Notes: 0/4</div>
+                    <div class="day-status">
+                        <span>🔒</span>
+                        <span>Protected with love</span>
+                    </div>
+                </div>
+                <div class="day-completed" id="kiss-completed"></div>
+            </div>
+            
+            <!-- Day 8: Valentine's Day -->
+            <div class="calendar-day" onclick="openDayPassword('valentine')">
+                <div class="day-number">8</div>
+                <div class="day-content">
+                    <h3>💘 Valentine's Day</h3>
+                    <p class="day-date">February 14</p>
+                    <div class="notes-progress" id="valentine-progress">Notes: 0/4</div>
+                    <div class="day-status">
+                        <span>🔒</span>
+                        <span>Protected with love</span>
+                    </div>
+                </div>
+                <div class="day-completed" id="valentine-completed"></div>
+            </div>
+        </div>
+        
+        <!-- Password Modal -->
+        <div class="password-modal" id="passwordModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalDayTitle">🌹 Rose Day</h2>
+                    <button class="close-modal" onclick="closeModal()">×</button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="key-animation">
+                        <span>🔑</span>
+                        <span>→</span>
+                        <span>💌</span>
+                    </div>
+                    
+                    <p class="modal-instruction">Enter the secret password for this day:</p>
+                    
+                    <div class="modal-password-input">
+                        <input type="password" id="dayPassword" 
+                               placeholder="Enter day password..."
+                               autocomplete="off"
+                               onkeypress="if(event.key === 'Enter') checkDayPassword()">
+                        <button class="modal-btn" onclick="checkDayPassword()">
+                            <span class="btn-icon">🔓</span> Open Love Letter
+                        </button>
+                    </div>
+                    
+                    <p id="dayError" class="modal-error"></p>
+                    
+                    <div class="modal-note">
+                        <span>💡</span>
+                        <p>Think of something special about this day...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="calendar-navigation">
+            <button class="nav-btn" onclick="window.location.href='index.html'">
+                <span class="btn-icon">🏠</span> Back to Home
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Password configurations
+        const dayPasswords = {
+            rose: "White_Rose",
+            propose: "Always_Yes",
+            chocolate: "GolGappi",
+            teddy: "BhaLUuu",
+            promise: "Forever",
+            hug: "Deep_Hugs",
+            kiss: "Neck_Kiss",
+            valentine: "Always_You"
+        };
+        
+        const dayTitles = {
+            rose: "🌹 Rose Day",
+            propose: "💍 Propose Day",
+            chocolate: "🍫 Chocolate Day",
+            teddy: "🧸 Teddy Day",
+            promise: "🤝 Promise Day",
+            hug: "🤗 Hug Day",
+            kiss: "💋 Kiss Day",
+            valentine: "💘 Valentine's Day"
+        };
+        
+        const notesCount = {
+            rose: 4,
+            propose: 4,
+            chocolate: 3,
+            teddy: 3,
+            promise: 4,
+            hug: 3,
+            kiss: 4,
+            valentine: 4
+        };
+        
+        let currentDay = "";
+        
+        // Create calendar background hearts
+        function createCalendarHearts() {
+            const container = document.getElementById('calendarHearts');
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'calendar-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 20 + 's';
+                heart.style.fontSize = (Math.random() * 22 + 18) + 'px';
+                heart.style.opacity = Math.random() * 0.15 + 0.05;
+                container.appendChild(heart);
+            }
+        }
+        
+        function openDayPassword(day) {
+            currentDay = day;
+            const modal = document.getElementById('passwordModal');
+            const title = document.getElementById('modalDayTitle');
+            
+            // Update modal content
+            title.textContent = dayTitles[day];
+            
+            // Clear previous input and error
+            document.getElementById('dayPassword').value = "";
+            document.getElementById('dayError').textContent = "";
+            
+            // Show modal with animation
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                document.getElementById('dayPassword').focus();
+            }, 10);
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('passwordModal');
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+        
+        function checkDayPassword() {
+            const password = document.getElementById('dayPassword').value;
+            const errorElement = document.getElementById('dayError');
+            
+            if (password === dayPasswords[currentDay]) {
+                errorElement.style.color = "#4CAF50";
+                errorElement.innerHTML = '❤️ Correct! Opening your letter...';
+                
+                // Success animation
+                document.querySelector('.key-animation').classList.add('success');
+                
+                // Redirect to the corresponding day page
+                setTimeout(() => {
+                    window.location.href = `${currentDay}-day.html`;
+                }, 1500);
+            } else {
+                errorElement.style.color = "#ff4081";
+                errorElement.textContent = "Not quite right, my love. Try again.";
+                
+                // Shake animation
+                const input = document.getElementById('dayPassword');
+                input.classList.add('shake');
+                setTimeout(() => {
+                    input.classList.remove('shake');
+                }, 500);
+                
+                // Clear input
+                input.value = "";
+                input.focus();
+            }
+        }
+        
+        // Load and display progress
+        function loadProgress() {
+            const collected = JSON.parse(localStorage.getItem('collectedHearts') || '[]');
+            const count = collected.length;
+            
+            // Update global progress
+            document.getElementById('collectedCount').textContent = count;
+            document.getElementById('globalProgressFill').style.width = `${(count/8)*100}%`;
+            
+            // Update each heart in progress display
+            collected.forEach(day => {
+                const heart = document.querySelector(`.progress-heart[data-day="${day}"]`);
+                if (heart) {
+                    heart.classList.add('collected');
+                }
+            });
+            
+            // Update each day's progress
+            Object.keys(notesCount).forEach(day => {
+                const savedNotes = localStorage.getItem(`${day}Notes`);
+                const notesArray = savedNotes ? JSON.parse(savedNotes) : [];
+                const notesFound = notesArray.length;
+                const totalNotes = notesCount[day];
+                
+                // Update progress text
+                const progressElement = document.getElementById(`${day}-progress`);
+                if (progressElement) {
+                    progressElement.textContent = `Notes: ${notesFound}/${totalNotes}`;
+                    if (notesFound === totalNotes) {
+                        progressElement.style.color = '#4CAF50';
+                        progressElement.style.fontWeight = 'bold';
+                    }
+                }
+                
+                // Show completion checkmark
+                const completedElement = document.getElementById(`${day}-completed`);
+                if (completedElement && localStorage.getItem(`${day}Completed`) === 'true') {
+                    completedElement.innerHTML = '✅';
+                }
+            });
+            
+            // Check for hidden letter unlocks
+            checkUnlocks();
+        }
+        
+        function checkUnlocks() {
+            const collected = JSON.parse(localStorage.getItem('collectedHearts') || '[]');
+            const count = collected.length;
+            const hiddenLettersBtn = document.getElementById('hiddenLettersBtn');
+            
+            if (count >= 4) {
+                hiddenLettersBtn.style.display = 'flex';
+                if (count === 8) {
+                    hiddenLettersBtn.innerHTML = '<span class="btn-icon">📜</span> Both Secret Letters Unlocked!';
+                } else {
+                    hiddenLettersBtn.innerHTML = '<span class="btn-icon">📜</span> Secret Letter #1 Unlocked!';
+                }
+            }
+        }
+        
+        function goToHiddenLetters() {
+            const collected = JSON.parse(localStorage.getItem('collectedHearts') || '[]');
+            const count = collected.length;
+            
+            if (count >= 4 && count < 8) {
+                window.location.href = 'hidden-letter1.html';
+            } else if (count === 8) {
+                // Create selection page or go to first hidden letter
+                window.location.href = 'hidden-letter1.html';
+            }
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('passwordModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createCalendarHearts();
+            loadProgress();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1239 @@
+/* ===== GLOBAL RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== BODY STYLES ===== */
+body {
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(135deg, #ffe6ee 0%, #fff0f7 100%);
+    min-height: 100vh;
+    color: #5a0033;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    padding-bottom: 80px; /* Space for progress bar */
+}
+
+/* ===== ROMANTIC CONTAINER ===== */
+.romantic-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== ENVELOPE STYLES ===== */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 50px auto;
+    cursor: pointer;
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.envelope:hover {
+    transform: translateY(-10px);
+}
+
+.envelope-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #ffcdd2, #f8bbd9);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(233, 30, 99, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 50px solid #f48fb1;
+    z-index: 2;
+}
+
+.seal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-left: -30px;
+    margin-top: -80px;
+    width: 60px;
+    height: 60px;
+    background: #e91e63;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+    z-index: 3;
+}
+
+.heart-icon {
+    font-size: 30px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.address {
+    text-align: center;
+    margin-top: 60px;
+    color: #880e4f;
+    font-family: 'Dancing Script', cursive;
+}
+
+.to, .from {
+    font-size: 1.5em;
+    margin: 5px 0;
+}
+
+/* ===== SECRET MESSAGE ===== */
+.secret-message {
+    display: none;
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(233, 30, 99, 0.2);
+    border: 3px solid #ffcdd2;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+.secret-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.message-content h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8em;
+    color: #c2185b;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.love-line {
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ff4081, transparent);
+    margin: 20px auto;
+}
+
+.message-text {
+    text-align: center;
+    margin: 30px 0;
+    font-size: 1.1em;
+    color: #6d2c4d;
+}
+
+.message-text p {
+    margin: 15px 0;
+}
+
+/* ===== PASSWORD GATE ===== */
+.password-gate {
+    margin: 40px 0;
+}
+
+.rose-garden {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.rose-petal {
+    font-size: 2em;
+    color: #ff4081;
+    animation: roseBloom 2s infinite alternate;
+}
+
+@keyframes roseBloom {
+    0% { transform: scale(1) rotate(0deg); }
+    100% { transform: scale(1.2) rotate(10deg); }
+}
+
+.gate-text {
+    text-align: center;
+    font-size: 1.2em;
+    color: #9c0058;
+    margin: 20px 0;
+}
+
+.password-input-romantic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.password-input-romantic input {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px 25px;
+    font-size: 18px;
+    border: 3px solid #f8bbd9;
+    border-radius: 30px;
+    background: #fff9fc;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: #660033;
+    transition: all 0.3s;
+}
+
+.password-input-romantic input:focus {
+    outline: none;
+    border-color: #e91e63;
+    box-shadow: 0 0 20px rgba(233, 30, 99, 0.3);
+    transform: scale(1.02);
+}
+
+.romantic-gate-btn {
+    background: linear-gradient(45deg, #ff4081, #ff80ab);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-weight: bold;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(255, 64, 129, 0.3);
+}
+
+.romantic-gate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(255, 64, 129, 0.4);
+    background: linear-gradient(45deg, #f50057, #ff4081);
+}
+
+.btn-icon {
+    font-size: 1.2em;
+}
+
+.error-romantic {
+    color: #ff4081;
+    text-align: center;
+    margin: 15px 0;
+    min-height: 25px;
+    font-weight: bold;
+}
+
+.romantic-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: #9c27b0;
+    font-style: italic;
+}
+
+.note-icon {
+    font-size: 1.2em;
+}
+
+.message-ending {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px dashed #ffcdd2;
+}
+
+.signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2em;
+    color: #e91e63;
+    margin-top: 5px;
+}
+
+/* ===== CALENDAR STYLES ===== */
+.calendar-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.calendar-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.calendar-header h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3em;
+    color: #c2185b;
+    margin-bottom: 10px;
+}
+
+.calendar-subtitle {
+    font-size: 1.2em;
+    color: #9c0058;
+    margin-bottom: 20px;
+}
+
+.love-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 25px;
+    border-radius: 30px;
+    border: 2px solid #ffcdd2;
+    color: #e91e63;
+    font-weight: bold;
+}
+
+/* ===== CALENDAR GRID ===== */
+.calendar-grid-romantic {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.calendar-day {
+    background: linear-gradient(145deg, #fff, #fff8fb);
+    border-radius: 20px;
+    padding: 25px 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    border: 3px solid transparent;
+    box-shadow: 0 8px 25px rgba(255, 102, 178, 0.15);
+}
+
+.calendar-day:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(255, 102, 178, 0.25);
+    border-color: #ff80ab;
+    background: linear-gradient(145deg, #fff9fc, #ffeef7);
+}
+
+.day-number {
+    font-size: 3em;
+    font-family: 'Dancing Script', cursive;
+    color: #ff3385;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.day-content h3 {
+    color: #cc0066;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+.day-date {
+    color: #ff66b2;
+    text-align: center;
+    font-size: 0.95em;
+    margin-bottom: 15px;
+}
+
+.day-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #999;
+    font-size: 0.9em;
+}
+
+/* Calendar Progress Indicators */
+.day-completed {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5em;
+    opacity: 0.7;
+}
+
+.notes-progress {
+    font-size: 0.8em;
+    color: #ff4081;
+    margin-top: 5px;
+    text-align: center;
+}
+
+/* ===== PASSWORD MODAL ===== */
+.password-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #fff, #fff8fb);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    border: 3px solid #ffcdd2;
+    transform: scale(0.9);
+    animation: modalAppear 0.3s forwards;
+}
+
+@keyframes modalAppear {
+    to {
+        transform: scale(1);
+    }
+}
+
+.modal-header {
+    background: linear-gradient(45deg, #ff4081, #ff80ab);
+    color: white;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2em;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2em;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.modal-body {
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.key-animation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0 40px;
+    font-size: 2em;
+    color: #ff4081;
+}
+
+.modal-instruction {
+    font-size: 1.2em;
+    color: #6d2c4d;
+    margin-bottom: 25px;
+}
+
+.modal-password-input {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.modal-password-input input {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px 25px;
+    font-size: 18px;
+    border: 3px solid #f8bbd9;
+    border-radius: 30px;
+    text-align: center;
+    background: #fff9fc;
+    font-family: 'Playfair Display', serif;
+    transition: all 0.3s;
+}
+
+.modal-password-input input:focus {
+    outline: none;
+    border-color: #e91e63;
+    box-shadow: 0 0 15px rgba(233, 30, 99, 0.3);
+}
+
+.modal-btn {
+    background: linear-gradient(45deg, #ff4081, #ff80ab);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    box-shadow: 0 6px 15px rgba(255, 64, 129, 0.3);
+}
+
+.modal-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 64, 129, 0.4);
+    background: linear-gradient(45deg, #f50057, #ff4081);
+}
+
+.modal-error {
+    color: #ff4081;
+    margin: 15px 0;
+    min-height: 25px;
+    font-weight: bold;
+}
+
+.modal-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: #9c27b0;
+    font-style: italic;
+    font-size: 0.95em;
+}
+
+/* ===== BUBBLE THEME STYLES ===== */
+.chat-container {
+    max-width: 100%;
+    padding: 20px 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.system-bubble {
+    background: linear-gradient(135deg, #ffd700, #ffecb3);
+    color: #5a0033;
+    text-align: center;
+    padding: 15px 20px;
+    border-radius: 25px;
+    margin: 20px auto;
+    max-width: 90%;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+    border: 2px solid #ffcdd2;
+    animation: fadeIn 0.8s ease;
+}
+
+.message-bubble {
+    max-width: 85%;
+    margin: 20px 0;
+    padding: 18px 22px;
+    border-radius: 25px;
+    position: relative;
+    animation: bubbleAppear 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    line-height: 1.6;
+    font-size: 1.1em;
+}
+
+.message-right {
+    margin-left: auto;
+    background: linear-gradient(135deg, #ff4081, #e91e63);
+    color: white;
+    border-bottom-right-radius: 8px;
+    border: 2px solid #ff80ab;
+}
+
+.message-left {
+    margin-right: auto;
+    background: linear-gradient(135deg, #f8f8ff, #fff);
+    color: #5a0033;
+    border: 2px solid #ffcdd2;
+    border-bottom-left-radius: 8px;
+    font-style: italic;
+}
+
+.message-content {
+    margin-bottom: 8px;
+}
+
+.message-time {
+    font-size: 0.75em;
+    opacity: 0.8;
+    text-align: right;
+    font-family: 'Dancing Script', cursive;
+}
+
+.message-left .message-time {
+    color: #ff4081;
+    text-align: left;
+}
+
+/* Love Note Triggers */
+.love-note-trigger {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 5px 20px rgba(255, 64, 129, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 1.5em;
+    transition: all 0.3s ease;
+    animation: floatPulse 3s infinite ease-in-out;
+    border: 2px solid #ff4081;
+}
+
+.love-note-trigger:hover, .love-note-trigger:active {
+    transform: scale(1.2);
+    box-shadow: 0 8px 25px rgba(255, 64, 129, 0.6);
+}
+
+/* Love Note Modal */
+.love-note-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.love-note-content {
+    background: linear-gradient(135deg, #fff9fc, #fff);
+    border-radius: 25px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    border: 3px solid #ff4081;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    animation: noteAppear 0.4s ease;
+}
+
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed #ffcdd2;
+}
+
+.note-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8em;
+    color: #c2185b;
+}
+
+.close-note {
+    background: none;
+    border: none;
+    font-size: 2em;
+    color: #ff4081;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.close-note:hover {
+    background: rgba(255, 64, 129, 0.1);
+}
+
+.note-body {
+    font-size: 1.1em;
+    line-height: 1.7;
+    color: #4a148c;
+    padding: 10px 0;
+}
+
+/* Progress System */
+.progress-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 20px;
+    border-top: 3px solid #ffcdd2;
+    z-index: 100;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.progress-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notes-found {
+    font-size: 1.1em;
+    color: #c2185b;
+    font-weight: bold;
+}
+
+.progress-bar {
+    flex-grow: 1;
+    height: 10px;
+    background: #ffcdd2;
+    border-radius: 5px;
+    overflow: hidden;
+    max-width: 150px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4081, #e91e63);
+    border-radius: 5px;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.heart-piece {
+    font-size: 1.5em;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.heart-piece.found {
+    opacity: 1;
+    animation: heartPop 0.5s ease;
+    filter: drop-shadow(0 0 8px rgba(255, 64, 129, 0.5));
+}
+
+/* Hidden Letter Access */
+.hidden-letter-access {
+    text-align: center;
+    margin: 30px 0;
+    padding: 20px;
+    background: rgba(255, 240, 247, 0.8);
+    border-radius: 20px;
+    border: 2px dashed #ff4081;
+    display: none;
+}
+
+/* Calendar Progress */
+.calendar-progress {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 15px;
+    margin: 20px 0;
+    border: 2px solid #ffcdd2;
+    text-align: center;
+}
+
+.progress-hearts {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.progress-heart {
+    font-size: 1.8em;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.progress-heart.collected {
+    opacity: 1;
+    animation: heartGlow 2s infinite;
+}
+
+.progress-heart.collected::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: radial-gradient(circle, rgba(255,64,129,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.hidden-letter-progress {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px dashed #ffcdd2;
+}
+
+.progress-text {
+    font-size: 1.1em;
+    color: #c2185b;
+    margin-bottom: 10px;
+}
+
+/* Enhanced Heart Collection */
+.heart-piece-animated {
+    position: fixed;
+    z-index: 1000;
+    font-size: 2em;
+    pointer-events: none;
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.collection-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #ff4081, #e91e63);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 20px;
+    z-index: 1001;
+    display: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: messagePop 0.5s ease;
+}
+
+.collection-confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ff4081;
+    opacity: 0;
+}
+
+/* Chat Navigation */
+.chat-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: linear-gradient(45deg, #9c27b0, #7b1fa2);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    min-width: 140px;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(156, 39, 176, 0.3);
+}
+
+/* Completion Celebration */
+.completion-celebration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 200;
+    display: none;
+}
+
+.celebration-heart {
+    position: absolute;
+    font-size: 2em;
+    opacity: 0;
+    animation: celebrationFloat 2s ease-out forwards;
+}
+
+/* Note Found Animation */
+.note-found {
+    animation: foundCelebrate 0.8s ease;
+}
+
+/* Background Hearts */
+.chat-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.chat-heart {
+    position: absolute;
+    color: rgba(255, 64, 129, 0.1);
+    font-size: 20px;
+    animation: heartFloat 25s linear infinite;
+}
+
+/* Hidden Letters Button */
+.hidden-letters-btn {
+    display: none;
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    color: #5a0033;
+    border: 2px solid #ffcdd2;
+    margin: 20px auto;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bubbleAppear {
+    0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes floatPulse {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+@keyframes noteAppear {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heartPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+@keyframes messagePop {
+    0% { transform: translate(-50%, -50%) scale(0); }
+    80% { transform: translate(-50%, -50%) scale(1.1); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes heartGlow {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes celebrationFloat {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes foundCelebrate {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.2) rotate(10deg); }
+    50% { transform: scale(1.1) rotate(-10deg); }
+    75% { transform: scale(1.15) rotate(5deg); }
+    100% { transform: scale(1); }
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(100vh) translateX(-30px) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% {
+        transform: translateY(-100px) translateX(30px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes calendarFloat {
+    0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.2;
+    }
+    90% {
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(-100px) translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes gentleFloat {
+    0% {
+        transform: translateY(100vh) translateX(-50px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) translateX(50px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .fixed-background-hearts,
+    .calendar-background,
+    .chat-background,
+    .progress-container,
+    .simple-navigation,
+    .calendar-navigation,
+    .chat-navigation,
+    .love-note-trigger,
+    .hidden-letter-access {
+        display: none !important;
+    }
+    
+    .message-bubble,
+    .secret-letter,
+    .victory-letter {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        margin: 10px 0 !important;
+        page-break-inside: avoid;
+    }
+    
+    .chat-container,
+    .secret-container,
+    .victory-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .romantic-container,
+    .calendar-container,
+    .chat-container,
+    .secret-container,
+    .victory-container {
+        padding: 20px 15px;
+    }
+    
+    .envelope {
+        width: 250px;
+        height: 170px;
+    }
+    
+    .envelope-flap {
+        border-left: 125px solid transparent;
+        border-right: 125px solid transparent;
+        border-bottom: 42px solid #f48fb1;
+        top: -42px;
+    }
+    
+    .secret-message,
+    .message-bubble,
+    .secret-letter,
+    .victory-letter {
+        padding: 30px 20px;
+    }
+    
+    .message-content h1,
+    .calendar-header h1,
+    .secret-title,
+    .victory-title {
+        font-size: 2.2em;
+    }
+    
+    .calendar-grid-romantic {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+    }
+    
+    .love-note-trigger {
+        width: 40px;
+        height: 40px;
+        font-size: 1.3em;
+    }
+    
+    .progress-container {
+        padding: 12px 15px;
+    }
+    
+    .nav-btn {
+        min-width: 120px;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8em !important;
+    }
+    
+    .calendar-grid-romantic {
+        grid-template-columns: 1fr;
+    }
+    
+    .simple-navigation,
+    .calendar-navigation,
+    .chat-navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .simple-btn,
+    .nav-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+    
+    .message-bubble {
+        max-width: 95%;
+        padding: 15px 18px;
+        font-size: 1em;
+    }
+    
+    .love-note-content {
+        padding: 20px 15px;
+    }
+}
+
+/* ===== NAVIGATION ===== */
+.calendar-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.simple-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.simple-btn {
+    background: linear-gradient(45deg, #9c27b0, #7b1fa2);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.simple-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(156, 39, 176, 0.3);
+    background: linear-gradient(45deg, #8e24aa, #6a1b9a);
+}
+
+/* Add this to your existing style.css file */
+.progress-summary {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.progress-summary.show {
+    opacity: 1;
+}

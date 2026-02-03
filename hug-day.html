@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hug Day Letter 🤗</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .chat-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .chat-heart {
+            position: absolute;
+            color: rgba(255, 128, 171, 0.1);
+            font-size: 20px;
+            animation: heartFloat 25s linear infinite;
+        }
+        
+        .collection-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #ff80ab, #ff4081);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            z-index: 1001;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: messagePop 0.5s ease;
+        }
+        
+        .hug-animation {
+            text-align: center;
+            font-size: 2em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-background" id="chatHearts"></div>
+    <div class="collection-message" id="collectionMessage">
+        <div style="font-size: 2em; margin-bottom: 10px;">💖</div>
+        <h3>Heart Piece Collected!</h3>
+        <p>Hug Day heart added to your collection!</p>
+    </div>
+    
+    <div class="chat-container fade-in">
+        
+        <div class="system-bubble">
+            🤗 February 12, 2026 • Hug Day 🤗
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                My Cute Little Sparrow, Only Peace Of My Heart...
+            </div>
+            <div class="message-time">Comfortingly • Today</div>
+            
+            <div class="love-note-trigger" style="top: -15px; right: -20px;" 
+                 onclick="openLoveNote('note1')">
+                💌
+            </div>
+        </div>
+        
+        <div class="message-bubble message-left">
+            <div class="message-content">
+                <em>Your spiritual embrace is the safest place I know...</em>
+            </div>
+            <div class="message-time">My safety • In his love</div>
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                There's magic in the thought of your embrace. It has the power to heal my difficult days, to multiply my joy on good days, and to make ordinary days feel extraordinary.
+            </div>
+            <div class="message-time">With magical comfort</div>
+            
+            <div class="love-note-trigger" style="top: 40%; left: -25px;" 
+                 onclick="openLoveNote('note2')">
+                💝
+            </div>
+        </div>
+        
+        <div class="hug-animation">
+            <div>👤 <span style="color: #ff4081; font-size: 1.5em;">❤️</span> 👤</div>
+            <div style="font-size: 0.5em; color: #666;">Two souls, one spiritual embrace</div>
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                I imagine those moments when the world feels heavy, and in my mind, I feel your spiritual embrace. No questions asked, just the feeling of being held in your caring thoughts. In that imagined hug, all stress seems to melt away.
+            </div>
+            <div class="message-time">Stress melting • Peace growing</div>
+            
+            <div class="love-note-trigger" style="bottom: -15px; right: -20px;" 
+                 onclick="openLoveNote('note3')">
+                📝
+            </div>
+        </div>
+        
+        <div class="system-bubble" style="background: rgba(255, 128, 171, 0.1); color: #ff4081;">
+            Your soul's embrace speaks the language my heart understands best across any distance.
+        </div>
+        
+        <div class="message-bubble message-left">
+            <div class="message-content">
+                <em>Even across miles, your hug reaches me. It's in the way you listen, the way you care, the way you love...</em>
+            </div>
+            <div class="message-time">Embraced • Across distance</div>
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                I promise to never underestimate the power of holding you in my thoughts. I promise to always be there with open spiritual arms. I promise to hug you with my whole heart, every single time I think of you.
+            </div>
+            <div class="message-time">Arms open • Heart full</div>
+        </div>
+        
+        <div class="hidden-letter-access" id="hiddenLetterAccess">
+            <h3>🎉 You Found All Love Notes! 🎉</h3>
+            <p>You've collected a Hug Day Heart Piece! ❤️</p>
+            <button class="nav-btn" onclick="collectHeartPiece()">
+                <span class="btn-icon">💖</span> Collect Heart Piece
+            </button>
+        </div>
+        
+        <div class="chat-navigation">
+            <button class="nav-btn" onclick="window.location.href='calendar.html'">
+                <span class="btn-icon">📅</span> Back to Calendar
+            </button>
+            <button class="nav-btn" onclick="window.print()">
+                <span class="btn-icon">🖨️</span> Save This Letter
+            </button>
+        </div>
+        
+    </div>
+    
+    <!-- Love Note Modals -->
+    <div class="love-note-modal" id="note1">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">💌 Different Hugs</div>
+                <button class="close-note" onclick="closeLoveNote('note1')">×</button>
+            </div>
+            <div class="note-body">
+                <p>There are different kinds of spiritual hugs I send you:</p>
+                <p><strong>🫂 The Comfort Hug:</strong> When you're feeling low, and I imagine my spiritual arms around you until the world feels right again.</p>
+                <p><strong>🎉 The Celebration Hug:</strong> When something wonderful happens, and I feel our spirits dancing together in joy.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note2">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">💝 Morning and Night</div>
+                <button class="close-note" onclick="closeLoveNote('note2')">×</button>
+            </div>
+            <div class="note-body">
+                <p><strong>🌙 The Goodnight Hug:</strong> That last thought of you before sleep, feeling your spiritual presence near, wrapping you in peaceful dreams.</p>
+                <p><strong>☀️ The Good Morning Hug:</strong> Waking up with your spirit in my thoughts, starting the day wrapped in love, sending you energy for whatever comes.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note3">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">📝 Language Without Words</div>
+                <button class="close-note" onclick="closeLoveNote('note3')">×</button>
+            </div>
+            <div class="note-body">
+                <p>The thought of your hug says what words sometimes cannot. It says "I'm here in spirit," "You're cherished," "I love you," "We're connected in this."</p>
+                <p>It's my favorite feeling in the entire world - the feeling of our souls embracing across any distance that separates us.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-info">
+            <span class="notes-found">Love Notes: <span id="notesCount">0</span>/3</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        <div class="heart-collection">
+            <span class="heart-piece" id="heartPiece">💖</span>
+        </div>
+    </div>
+
+    <script>
+        let foundNotes = new Set();
+        const totalNotes = 3;
+        const currentDay = 'hug';
+        
+        function openLoveNote(noteId) {
+            const modal = document.getElementById(noteId);
+            if (!modal) return;
+            
+            if (!foundNotes.has(noteId)) {
+                foundNotes.add(noteId);
+                updateProgress();
+                localStorage.setItem(`${currentDay}Notes`, JSON.stringify(Array.from(foundNotes)));
+                
+                const trigger = document.querySelector(`[onclick="openLoveNote('${noteId}')"]`);
+                if (trigger) {
+                    trigger.classList.add('note-found');
+                    setTimeout(() => trigger.classList.remove('note-found'), 800);
+                }
+                
+                if (foundNotes.size === totalNotes) {
+                    showHiddenLetterAccess();
+                }
+            }
+            
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.style.opacity = '1';
+            }, 10);
+        }
+        
+        function closeLoveNote(noteId) {
+            const modal = document.getElementById(noteId);
+            if (!modal) return;
+            
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+        
+        function updateProgress() {
+            const count = foundNotes.size;
+            const percentage = (count / totalNotes) * 100;
+            
+            document.getElementById('notesCount').textContent = count;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+        }
+        
+        function showHiddenLetterAccess() {
+            const accessDiv = document.getElementById('hiddenLetterAccess');
+            accessDiv.style.display = 'block';
+            accessDiv.style.animation = 'fadeIn 0.8s ease';
+        }
+        
+        function collectHeartPiece() {
+            let collected = JSON.parse(localStorage.getItem('collectedHearts') || '[]');
+            if (!collected.includes(currentDay)) {
+                collected.push(currentDay);
+                localStorage.setItem('collectedHearts', JSON.stringify(collected));
+            }
+            localStorage.setItem(`${currentDay}Completed`, 'true');
+            
+            const message = document.getElementById('collectionMessage');
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 2000);
+            
+            const button = document.querySelector('[onclick="collectHeartPiece()"]');
+            button.innerHTML = '<span class="btn-icon">✅</span> Collected!';
+            button.disabled = true;
+            button.style.opacity = '0.7';
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedNotes = localStorage.getItem(`${currentDay}Notes`);
+            if (savedNotes) {
+                const notesArray = JSON.parse(savedNotes);
+                notesArray.forEach(noteId => foundNotes.add(noteId));
+            }
+            
+            updateProgress();
+            
+            if (localStorage.getItem(`${currentDay}Completed`) === 'true') {
+                const button = document.querySelector('[onclick="collectHeartPiece()"]');
+                button.innerHTML = '<span class="btn-icon">✅</span> Collected!';
+                button.disabled = true;
+                button.style.opacity = '0.7';
+                showHiddenLetterAccess();
+            }
+            
+            document.querySelectorAll('.love-note-modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        const noteId = this.id;
+                        closeLoveNote(noteId);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

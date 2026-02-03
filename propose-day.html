@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propose Day Letter 💍</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .chat-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .chat-heart {
+            position: absolute;
+            color: rgba(233, 30, 99, 0.1);
+            font-size: 20px;
+            animation: heartFloat 25s linear infinite;
+        }
+        
+        .collection-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            z-index: 1001;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: messagePop 0.5s ease;
+        }
+        
+        .collection-confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            display: none;
+        }
+        
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #e91e63;
+            opacity: 0;
+        }
+        
+        .heart-piece-animated {
+            position: fixed;
+            z-index: 1000;
+            font-size: 2em;
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        
+        .completion-celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 200;
+            display: none;
+        }
+        
+        .celebration-heart {
+            position: absolute;
+            font-size: 2em;
+            opacity: 0;
+            animation: celebrationFloat 2s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Hearts -->
+    <div class="chat-background" id="chatHearts"></div>
+    <div class="completion-celebration" id="celebration"></div>
+    <div class="collection-message" id="collectionMessage">
+        <div style="font-size: 2em; margin-bottom: 10px;">💖</div>
+        <h3>Heart Piece Collected!</h3>
+        <p>Propose Day heart added to your collection!</p>
+    </div>
+    <div class="collection-confetti" id="confetti"></div>
+    
+    <!-- Chat Container -->
+    <div class="chat-container fade-in">
+        
+        <!-- System Message -->
+        <div class="system-bubble">
+            💍 February 8, 2026 • Propose Day 💍
+        </div>
+        
+        <!-- Message 1 -->
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                My Little World, My Love, My Everything...
+            </div>
+            <div class="message-time">Today • Always</div>
+            
+            <!-- Love Note 1 -->
+            <div class="love-note-trigger" style="top: -15px; right: -20px;" 
+                 onclick="openLoveNote('note1')">
+                💌
+            </div>
+        </div>
+        
+        <!-- Her Perspective -->
+        <div class="message-bubble message-left">
+            <div class="message-content">
+                <em>Every word from you feels like a promise...</em>
+            </div>
+            <div class="message-time">My heart • Beating for you</div>
+        </div>
+        
+        <!-- Message 2 -->
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                On this Propose Day, I find myself wanting to express what my heart has known for so long. If I could offer my heart to you anew each day, I would. Because every sunrise brings me more reasons to choose you, to cherish you, to build this beautiful connection with you.
+            </div>
+            <div class="message-time">With certainty</div>
+            
+            <!-- Love Note 2 -->
+            <div class="love-note-trigger" style="top: 40%; left: -25px;" 
+                 onclick="openLoveNote('note2')">
+                💝
+            </div>
+        </div>
+        
+        <!-- Message 3 -->
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                My heart feels a certainty about you that transcends all logic. You are the one I want to share my dreams with, the one I want to grow alongside, the one whose spirit feels like home to mine.
+            </div>
+            <div class="message-time">Your partner</div>
+            
+            <!-- Love Note 3 -->
+            <div class="love-note-trigger" style="bottom: -15px; right: -20px;" 
+                 onclick="openLoveNote('note3')">
+                📝
+            </div>
+        </div>
+        
+        <!-- Special Message -->
+        <div class="system-bubble" style="background: linear-gradient(135deg, #ff80ab, #ff4081); color: white;">
+            The choice to love you is the most beautiful decision my soul has ever made.
+        </div>
+        
+        <!-- Message 4 -->
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                Today, I propose not with a ring, but with these words from the deepest chambers of my heart: Will you continue to be my partner in spirit, my confidant in silence, my love across any distance?
+            </div>
+            <div class="message-time">My question • My hope</div>
+            
+            <!-- Love Note 4 -->
+            <div class="love-note-trigger" style="top: 30%; left: -25px;" 
+                 onclick="openLoveNote('note4')">
+                🌟
+            </div>
+        </div>
+        
+        <!-- Her Response -->
+        <div class="message-bubble message-left">
+            <div class="message-content">
+                <em>Yes. Always yes. In every lifetime, in every universe, my soul would find yours and say yes.</em>
+            </div>
+            <div class="message-time">My answer • Forever</div>
+        </div>
+        
+        <!-- Final Message -->
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                I promise to choose you every single day. I promise to honor our connection, to nurture what grows between us, to be the love you deserve.
+            </div>
+            <div class="message-time">Your future • Our forever</div>
+        </div>
+        
+        <!-- Hidden Letter Access -->
+        <div class="hidden-letter-access" id="hiddenLetterAccess">
+            <h3>🎉 You Found All Love Notes! 🎉</h3>
+            <p>You've collected a Propose Day Heart Piece! ❤️</p>
+            <button class="nav-btn" onclick="collectHeartPiece()">
+                <span class="btn-icon">💖</span> Collect Heart Piece
+            </button>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="chat-navigation">
+            <button class="nav-btn" onclick="window.location.href='calendar.html'">
+                <span class="btn-icon">📅</span> Back to Calendar
+            </button>
+            <button class="nav-btn" onclick="window.print()">
+                <span class="btn-icon">🖨️</span> Save This Letter
+            </button>
+        </div>
+        
+    </div>
+    
+    <!-- Love Note Modals -->
+    <div class="love-note-modal" id="note1">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">💌 The Certainty</div>
+                <button class="close-note" onclick="closeLoveNote('note1')">×</button>
+            </div>
+            <div class="note-body">
+                <p>There's a difference between wanting someone and knowing with every fiber of your being that they're your person. With you, it was never a question. It was a knowing - deep, unshakeable, and complete.</p>
+                <p>My soul recognized yours long before my mind could put words to the feeling.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note2">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">💝 Daily Choice</div>
+                <button class="close-note" onclick="closeLoveNote('note2')">×</button>
+            </div>
+            <div class="note-body">
+                <p>Love isn't just a feeling that happens to you. It's a choice you make every single day. And choosing you is the easiest, most natural choice I've ever made.</p>
+                <p>Even on the hard days, especially on the hard days, I choose you. Because you're worth every challenge, every effort, every moment of growth.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note3">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">📝 Home in You</div>
+                <button class="close-note" onclick="closeLoveNote('note3')">×</button>
+            </div>
+            <div class="note-body">
+                <p>Home isn't a place for me anymore. It's a person. It's the safety I feel in your spirit, the comfort in your presence, the peace in knowing you're in my life.</p>
+                <p>You are where my soul rests, where my heart finds peace, where my spirit feels complete.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note4">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">🌟 Beyond Distance</div>
+                <button class="close-note" onclick="closeLoveNote('note4')">×</button>
+            </div>
+            <div class="note-body">
+                <p>Physical distance means nothing when souls are connected. Time zones are irrelevant when hearts beat in sync. Miles disappear when love creates its own dimension.</p>
+                <p>Our connection transcends everything that tries to separate us. It's stronger than distance, deeper than time, more real than anything physical.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-info">
+            <span class="notes-found">Love Notes: <span id="notesCount">0</span>/4</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        <div class="heart-collection">
+            <span class="heart-piece" id="heartPiece">💖</span>
+        </div>
+    </div>
+
+    <script>
+        // ===== LOVE NOTES SYSTEM =====
+        let foundNotes = new Set();
+        const totalNotes = 4;
+        const currentDay = 'propose';
+        
+        function openLoveNote(noteId) {
+            const modal = document.getElementById(noteId);
+            if (!modal) return;
+            
+            if (!foundNotes.has(noteId)) {
+                foundNotes.add(noteId);
+                updateProgress();
+                localStorage.setItem(`${currentDay}Notes`, JSON.stringify(Array.from(foundNotes)));
+                
+                const trigger = document.querySelector(`[onclick="openLoveNote('${noteId}')"]`);
+                if (trigger) {
+                    trigger.classList.add('note-found');
+                    setTimeout(() => trigger.classList.remove('note-found'), 800);
+                }
+                
+                if (foundNotes.size === totalNotes) {
+                    showHiddenLetterAccess();
+                    if (!localStorage.getItem(`${currentDay}Completed`)) {
+                        showCelebration();
+                    }
+                }
+            }
+            
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.style.opacity = '1';
+            }, 10);
+        }
+        
+        function closeLoveNote(noteId) {
+            const modal = document.getElementById(noteId);
+            if (!modal) return;
+            
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+        
+        // ===== PROGRESS FUNCTIONS =====
+        function updateProgress() {
+            const count = foundNotes.size;
+            const percentage = (count / totalNotes) * 100;
+            
+            document.getElementById('notesCount').textContent = count;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+        }
+        
+        function showHiddenLetterAccess() {
+            const accessDiv = document.getElementById('hiddenLetterAccess');
+            accessDiv.style.display = 'block';
+            accessDiv.style.animation = 'fadeIn 0.8s ease';
+        }
+        
+        // ===== HEART COLLECTION =====
+        function collectHeartPiece() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-piece-animated';
+            heart.innerHTML = '💖';
+            heart.style.fontSize = '2.5em';
+            
+            const button = document.querySelector('[onclick="collectHeartPiece()"]');
+            const buttonRect = button.getBoundingClientRect();
+            heart.style.left = (buttonRect.left + buttonRect.width/2) + 'px';
+            heart.style.top = (buttonRect.top + buttonRect.height/2) + 'px';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                heart.style.transform = 'translate(-50%, -50%) scale(2)';
+                heart.style.opacity = '0.5';
+            }, 50);
+            
+            setTimeout(() => {
+                heart.remove();
+                
+                let collected = JSON.parse(localStorage.getItem('collectedHearts') || '[]');
+                if (!collected.includes(currentDay)) {
+                    collected.push(currentDay);
+                    localStorage.setItem('collectedHearts', JSON.stringify(collected));
+                }
+                localStorage.setItem(`${currentDay}Completed`, 'true');
+                
+                showCollectionMessage();
+                createConfetti();
+                
+                button.innerHTML = '<span class="btn-icon">✅</span> Collected!';
+                button.disabled = true;
+                button.style.opacity = '0.7';
+                
+            }, 850);
+        }
+        
+        function showCollectionMessage() {
+            const message = document.getElementById('collectionMessage');
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 2000);
+        }
+        
+        function createConfetti() {
+            const container = document.getElementById('confetti');
+            container.innerHTML = '';
+            container.style.display = 'block';
+            
+            const colors = ['#e91e63', '#c2185b', '#ff80ab', '#ff4081'];
+            
+            for (let i = 0; i < 50; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.top = '-10px';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                
+                container.appendChild(piece);
+                
+                setTimeout(() => {
+                    piece.style.transition = 'all ' + (Math.random() * 1 + 0.5) + 's ease-out';
+                    piece.style.opacity = '1';
+                    piece.style.transform = `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`;
+                }, 10);
+            }
+            
+            setTimeout(() => {
+                container.style.display = 'none';
+                container.innerHTML = '';
+            }, 1500);
+        }
+        
+        function showCelebration() {
+            const container = document.getElementById('celebration');
+            container.style.display = 'block';
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'celebration-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 0.5 + 's';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                container.appendChild(heart);
+            }
+            
+            setTimeout(() => {
+                container.style.display = 'none';
+                container.innerHTML = '';
+            }, 2000);
+        }
+        
+        // ===== BACKGROUND HEARTS =====
+        function createBackgroundHearts() {
+            const container = document.getElementById('chatHearts');
+            const heartCount = 12;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'chat-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 20 + 's';
+                heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                heart.style.opacity = Math.random() * 0.15 + 0.05;
+                container.appendChild(heart);
+            }
+        }
+        
+        // ===== INITIALIZE =====
+        document.addEventListener('DOMContentLoaded', () => {
+            createBackgroundHearts();
+            
+            // Load found notes
+            const savedNotes = localStorage.getItem(`${currentDay}Notes`);
+            if (savedNotes) {
+                const notesArray = JSON.parse(savedNotes);
+                notesArray.forEach(noteId => foundNotes.add(noteId));
+            }
+            
+            updateProgress();
+            
+            // Check if already completed
+            if (localStorage.getItem(`${currentDay}Completed`) === 'true') {
+                const button = document.querySelector('[onclick="collectHeartPiece()"]');
+                button.innerHTML = '<span class="btn-icon">✅</span> Collected!';
+                button.disabled = true;
+                button.style.opacity = '0.7';
+                showHiddenLetterAccess();
+            }
+            
+            // Mobile optimizations
+            if ('ontouchstart' in window) {
+                document.querySelectorAll('.love-note-trigger').forEach(trigger => {
+                    trigger.style.width = '50px';
+                    trigger.style.height = '50px';
+                });
+            }
+            
+            // Close modals when clicking outside
+            document.querySelectorAll('.love-note-modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        const noteId = this.id;
+                        closeLoveNote(noteId);
+                    }
+                });
+            });
+        });
+        
+        // ===== PRINT OPTIMIZATION =====
+        window.onbeforeprint = function() {
+            document.querySelector('.progress-container').style.display = 'none';
+            document.querySelectorAll('.love-note-trigger').forEach(el => {
+                el.style.display = 'none';
+            });
+        };
+        
+        window.onafterprint = function() {
+            document.querySelector('.progress-container').style.display = 'flex';
+            document.querySelectorAll('.love-note-trigger').forEach(el => {
+                el.style.display = 'flex';
+            });
+        };
+    </script>
+</body>
+</html>

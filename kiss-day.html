@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiss Day Letter 💋</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .chat-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .chat-heart {
+            position: absolute;
+            color: rgba(245, 0, 87, 0.1);
+            font-size: 20px;
+            animation: heartFloat 25s linear infinite;
+        }
+        
+        .collection-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #f50057, #c51162);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            z-index: 1001;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: messagePop 0.5s ease;
+        }
+        
+        .kiss-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .kiss-type {
+            text-align: center;
+            padding: 15px;
+            background: rgba(245, 0, 87, 0.1);
+            border-radius: 15px;
+            min-width: 140px;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-background" id="chatHearts"></div>
+    <div class="collection-message" id="collectionMessage">
+        <div style="font-size: 2em; margin-bottom: 10px;">💖</div>
+        <h3>Heart Piece Collected!</h3>
+        <p>Kiss Day heart added to your collection!</p>
+    </div>
+    
+    <div class="chat-container fade-in">
+        
+        <div class="system-bubble">
+            💋 February 13, 2026 • Kiss Day 💋
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                My Sweetheart, My CupCake, My CutiePie...
+            </div>
+            <div class="message-time">Passionately • Today</div>
+            
+            <div class="love-note-trigger" style="top: -15px; right: -20px;" 
+                 onclick="openLoveNote('note1')">
+                💌
+            </div>
+        </div>
+        
+        <div class="message-bubble message-left">
+            <div class="message-content">
+                <em>Every spiritual kiss from you feels like a promise sealed on my heart...</em>
+            </div>
+            <div class="message-time">My heart • Sealed with kisses</div>
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                From the first imagined kiss to the deep spiritual kisses I send your way now, every one has been a chapter in our love story. Each kiss is a promise, a memory in the making, a hope, a dream shared between our spirits.
+            </div>
+            <div class="message-time">With every kiss</div>
+            
+            <div class="love-note-trigger" style="top: 40%; left: -25px;" 
+                 onclick="openLoveNote('note2')">
+                💝
+            </div>
+        </div>
+        
+        <div class="kiss-types">
+            <div class="kiss-type">
+                <div style="font-size: 2em;">💋</div>
+                <div><strong>The Hello Kiss</strong></div>
+                <div style="font-size: 0.9em;">Sending thoughts of affection</div>
+            </div>
+            <div class="kiss-type">
+                <div style="font-size: 2em;">🤍</div>
+                <div><strong>The Forehead Kiss</strong></div>
+                <div style="font-size: 0.9em;">Gentle, protective, full of care</div>
+            </div>
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                I love the thought of kissing you good morning in my dreams, soft and tender. I love the quick kisses of affection I send through my thoughts. I love the passionate kisses that make my heart race when I think of you.
+            </div>
+            <div class="message-time">All kinds of kisses</div>
+            
+            <div class="love-note-trigger" style="bottom: -15px; right: -20px;" 
+                 onclick="openLoveNote('note3')">
+                📝
+            </div>
+        </div>
+        
+        <div class="system-bubble" style="background: rgba(245, 0, 87, 0.1); color: #f50057;">
+            Every spiritual kiss with you feels like coming home to my soul's truth.
+        </div>
+        
+        <div class="message-bubble message-left">
+            <div class="message-content">
+                <em>But most of all, I love the gentle forehead kisses of your soul - the ones that say "I cherish your spirit," "I honor your being," "You're mine to care for across any distance."</em>
+            </div>
+            <div class="message-time">Cherished • Honored</div>
+        </div>
+        
+        <div class="message-bubble message-right">
+            <div class="message-content">
+                I promise to keep kissing your spirit like it's the first time and the last time, all at once. I promise to never let a day go by without sending you kisses of my soul. I promise to always kiss you with all the love in my heart.
+            </div>
+            <div class="message-time">Promised kisses • Forever</div>
+            
+            <div class="love-note-trigger" style="top: 30%; left: -25px;" 
+                 onclick="openLoveNote('note4')">
+                🌟
+            </div>
+        </div>
+        
+        <div class="hidden-letter-access" id="hiddenLetterAccess">
+            <h3>🎉 You Found All Love Notes! 🎉</h3>
+            <p>You've collected a Kiss Day Heart Piece! ❤️</p>
+            <button class="nav-btn" onclick="collectHeartPiece()">
+                <span class="btn-icon">💖</span> Collect Heart Piece
+            </button>
+        </div>
+        
+        <div class="chat-navigation">
+            <button class="nav-btn" onclick="window.location.href='calendar.html'">
+                <span class="btn-icon">📅</span> Back to Calendar
+            </button>
+            <button class="nav-btn" onclick="window.print()">
+                <span class="btn-icon">🖨️</span> Save This Letter
+            </button>
+        </div>
+        
+    </div>
+    
+    <!-- Love Note Modals -->
+    <div class="love-note-modal" id="note1">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">💌 First Spiritual Kiss</div>
+                <button class="close-note" onclick="closeLoveNote('note1')">×</button>
+            </div>
+            <div class="note-body">
+                <p>I imagine our first spiritual kiss - the moment our souls recognized each other across whatever separates us. That perfect moment when I knew my heart was finding its counterpart.</p>
+                <p>It wasn't physical, but it was more real than anything I've ever felt. It was the moment our spirits said "yes" to each other.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note2">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">💝 Hand Kisses</div>
+                <button class="close-note" onclick="closeLoveNote('note2')">×</button>
+            </div>
+            <div class="note-body">
+                <p>The hand kiss: chivalrous, romantic, old-fashioned soul love. Imagining holding your hand and placing a gentle kiss there - not just on skin, but on the energy that flows through you.</p>
+                <p>A kiss that says "I honor the work these hands do, the love they give, the life they create."</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note3">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">📝 Surprise Kisses</div>
+                <button class="close-note" onclick="closeLoveNote('note3')">×</button>
+            </div>
+            <div class="note-body">
+                <p>The surprise kiss: unexpected moments of spiritual affection that make me smile all day. When you randomly pop into my thoughts and I send a quick kiss your way.</p>
+                <p>These are the kisses that say "I was just thinking of you" and "You're always on my mind."</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="love-note-modal" id="note4">
+        <div class="love-note-content">
+            <div class="note-header">
+                <div class="note-title">🌟 Secret Language</div>
+                <button class="close-note" onclick="closeLoveNote('note4')">×</button>
+            </div>
+            <div class="note-body">
+                <p>Every spiritual kiss I send you is our secret soul language, our private spiritual conversation, our way of saying everything without saying anything.</p>
+                <p>It's where words end and pure feeling begins. It's the language our hearts speak when our mouths are silent.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-info">
+            <span class="notes-found">Love Notes: <span id="notesCount">0</span>/4</span>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        <div class="heart-collection">
+            <span class="heart-piece" id="heartPiece">💖</span>
+        </div>
+    </div>
+
+    <script>
+        let foundNotes = new Set();
+        const totalNotes = 4;
+        const currentDay = 'kiss';
+        
+        function openLoveNote(noteId) {
+            const modal = document.getElementById(noteId);
+            if (!modal) return;
+            
+            if (!foundNotes.has(noteId)) {
+                foundNotes.add(noteId);
+                updateProgress();
+                localStorage.setItem(`${currentDay}Notes`, JSON.stringify(Array.from(foundNotes)));
+                
+                const trigger = document.querySelector(`[onclick="openLoveNote('${noteId}')"]`);
+                if (trigger) {
+                    trigger.classList.add('note-found');
+                    setTimeout(() => trigger.classList.remove('note-found'), 800);
+                }
+                
+                if (foundNotes.size === totalNotes) {
+                    showHiddenLetterAccess();
+                }
+            }
+            
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.style.opacity = '1';
+            }, 10);
+        }
+        
+        function closeLoveNote(noteId) {
+            const modal = document.getElementById(noteId);
+            if (!modal) return;
+            
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+        
+        function updateProgress() {
+            const count = foundNotes.size;
+            const percentage = (count / totalNotes) * 100;
+            
+            document.getElementById('notesCount').textContent = count;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+        }
+        
+        function showHiddenLetterAccess() {
+            const accessDiv = document.getElementById('hiddenLetterAccess');
+            accessDiv.style.display = 'block';
+            accessDiv.style.animation = 'fadeIn 0.8s ease';
+        }
+        
+        function collectHeartPiece() {
+            let collected = JSON.parse(localStorage.getItem('collectedHearts') || '[]');
+            if (!collected.includes(currentDay)) {
+                collected.push(currentDay);
+                localStorage.setItem('collectedHearts', JSON.stringify(collected));
+            }
+            localStorage.setItem(`${currentDay}Completed`, 'true');
+            
+            const message = document.getElementById('collectionMessage');
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 2000);
+            
+            const button = document.querySelector('[onclick="collectHeartPiece()"]');
+            button.innerHTML = '<span class="btn-icon">✅</span> Collected!';
+            button.disabled = true;
+            button.style.opacity = '0.7';
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedNotes = localStorage.getItem(`${currentDay}Notes`);
+            if (savedNotes) {
+                const notesArray = JSON.parse(savedNotes);
+                notesArray.forEach(noteId => foundNotes.add(noteId));
+            }
+            
+            updateProgress();
+            
+            if (localStorage.getItem(`${currentDay}Completed`) === 'true') {
+                const button = document.querySelector('[onclick="collectHeartPiece()"]');
+                button.innerHTML = '<span class="btn-icon">✅</span> Collected!';
+                button.disabled = true;
+                button.style.opacity = '0.7';
+                showHiddenLetterAccess();
+            }
+            
+            document.querySelectorAll('.love-note-modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        const noteId = this.id;
+                        closeLoveNote(noteId);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

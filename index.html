@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Love Garden ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .fixed-background-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .fixed-heart {
+            position: absolute;
+            color: rgba(255, 64, 129, 0.1);
+            font-size: 24px;
+            animation: gentleFloat 20s linear infinite;
+        }
+        
+        @keyframes gentleFloat {
+            0% {
+                transform: translateY(100vh) translateX(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Progress Summary Styles */
+        .progress-summary {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 0 auto 30px auto;
+            max-width: 500px;
+            border: 3px solid #ffcdd2;
+            text-align: center;
+            display: none;
+            opacity: 0;
+            animation: slideDown 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.5s ease;
+        }
+        
+        .progress-summary.show {
+            opacity: 1;
+        }
+        
+        .progress-hearts-mini {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .progress-heart-mini {
+            font-size: 1.8em;
+            opacity: 0.3;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-heart-mini.collected {
+            opacity: 1;
+            animation: heartBeat 1.5s infinite;
+            filter: drop-shadow(0 0 5px rgba(255, 64, 129, 0.5));
+        }
+        
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .welcome-back {
+            color: #c2185b;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .progress-count {
+            font-size: 1.1em;
+            color: #666;
+            margin: 15px 0;
+        }
+        
+        .continue-button {
+            background: linear-gradient(45deg, #9c27b0, #7b1fa2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px auto 10px auto;
+            transition: all 0.3s;
+        }
+        
+        .continue-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(156, 39, 176, 0.3);
+        }
+        
+        .or-text {
+            color: #9c27b0;
+            margin: 15px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Background Hearts -->
+    <div class="fixed-background-hearts" id="backgroundHearts"></div>
+    
+    <!-- Main Container -->
+    <div class="romantic-container fade-in">
+        <!-- ===== STEP 1: ENVELOPE (Always shown first) ===== -->
+        <div class="envelope" id="envelope" onclick="openEnvelope()">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+                <div class="seal">
+                    <div class="heart-icon">❤️</div>
+                </div>
+                <div class="address">
+                    <p class="to">To: Meri Nikammi Biwi</p>
+                    <p class="from">From: Apka Loving Khasam</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ===== STEP 2: PROGRESS SUMMARY (Shows after envelope if user has progress) ===== -->
+        <div class="progress-summary" id="progressSummary">
+            <div class="welcome-back" id="welcomeMessage">Welcome Back, My Bhootni! ❤️</div>
+            <div>Your Collection Progress:</div>
+            
+            <div class="progress-hearts-mini">
+                <div class="progress-heart-mini" data-day="rose">🌹</div>
+                <div class="progress-heart-mini" data-day="propose">💍</div>
+                <div class="progress-heart-mini" data-day="chocolate">🍫</div>
+                <div class="progress-heart-mini" data-day="teddy">🧸</div>
+                <div class="progress-heart-mini" data-day="promise">🤝</div>
+                <div class="progress-heart-mini" data-day="hug">🤗</div>
+                <div class="progress-heart-mini" data-day="kiss">💋</div>
+                <div class="progress-heart-mini" data-day="valentine">💘</div>
+            </div>
+            
+            <div class="progress-count">
+                Hearts Collected: <span id="collectedCountMini" style="color: #ff4081; font-weight: bold;">0</span>/8
+            </div>
+            
+            <button class="continue-button" onclick="goToCalendar()">
+                <span class="btn-icon">📅</span> Continue to Calendar
+            </button>
+            
+            <div class="or-text">- or -</div>
+            
+            <div style="color: #666; font-size: 0.9em; margin-bottom: 15px;">
+                Enter our secret word to continue
+            </div>
+            
+            <!-- Add password input inside progress summary -->
+            <div class="password-input-romantic" style="margin-top: 15px;">
+                <input type="password" id="progressPassword" 
+                       placeholder="Our secret word..." 
+                       autocomplete="off"
+                       style="width: 100%; max-width: 250px; padding: 10px 20px;"
+                       onkeypress="if(event.key === 'Enter') checkProgressPassword()">
+                <button class="romantic-gate-btn" onclick="checkProgressPassword()" 
+                        style="padding: 10px 25px; margin-top: 10px;">
+                    <span class="btn-icon">🔑</span> Enter Love Garden
+                </button>
+            </div>
+            <p id="progressError" class="error-romantic" style="min-height: 20px;"></p>
+        </div>
+        
+        <!-- ===== STEP 3: SECRET MESSAGE & PASSWORD ENTRY (Shown only if NO progress) ===== -->
+        <div class="secret-message" id="secretMessage">
+            <div class="message-content">
+                <h1>❤️ My Dearest Chudail ❤️</h1>
+                <div class="love-line"></div>
+                
+                <div class="message-text">
+                    <p>My Dear.....🤭🤪</p>
+                    <p>I've prepared something special just for you, My BhaLUuu</p>
+                    <p>Each day of Valentine's Week holds a secret letter,</p>
+                    <p>waiting to be discovered just by you.</p>
+                </div>
+                
+                <!-- Password Entry -->
+                <div class="password-gate">
+                    <div class="rose-garden">
+                        <span class="rose-petal">❤️</span>
+                        <span class="rose-petal">❤️</span>
+                        <span class="rose-petal">❤️</span>
+                    </div>
+                    
+                    <p class="gate-text">Enter our secret word to begin:</p>
+                    
+                    <div class="password-input-romantic">
+                        <input type="password" id="mainPassword" 
+                               placeholder="Whisper our word..." 
+                               autocomplete="off"
+                               onkeypress="if(event.key === 'Enter') checkMainPassword()">
+                        <button class="romantic-gate-btn" onclick="checkMainPassword()">
+                            <span class="btn-icon">🔑</span> Enter Our Love Garden
+                        </button>
+                    </div>
+                    
+                    <p id="mainError" class="error-romantic"></p>
+                    
+                    <div class="romantic-note">
+                        <span class="note-icon">💝</span>
+                        <p>Each letter is protected with its own special password</p>
+                        <span class="note-icon">💝</span>
+                        <p>Find Love Notes in each Letter to collect Heart pieces</p>
+                    </div>
+                </div>
+                
+                <div class="message-ending">
+                    <p>With all my Heart,</p>
+                    <p class="signature">Your Khasam</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Temporary Reset Button (Remove after testing) -->
+    <div style="position: fixed; bottom: 10px; right: 10px; z-index: 1000;">
+        <button onclick="localStorage.clear(); location.reload();" 
+                style="background: #ff4081; color: white; border: none; padding: 8px 12px; border-radius: 5px; font-size: 12px;">
+            🔄 Reset All Progress
+        </button>
+    </div>
+
+    <script>
+        // ===== CREATE BACKGROUND HEARTS =====
+        function createBackgroundHearts() {
+            const container = document.getElementById('backgroundHearts');
+            const heartCount = 20;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'fixed-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                heart.style.opacity = Math.random() * 0.2 + 0.1;
+                container.appendChild(heart);
+            }
+        }
+        
+        // ===== LOAD USER'S PROGRESS =====
+        function loadUserProgress() {
+            const collected = JSON.parse(localStorage.getItem('collectedHearts') || '[]');
+            const count = collected.length;
+            
+            // Update progress display if user has collected hearts
+            if (count > 0) {
+                // Update heart icons
+                collected.forEach(day => {
+                    const heart = document.querySelector(`.progress-heart-mini[data-day="${day}"]`);
+                    if (heart) {
+                        heart.classList.add('collected');
+                    }
+                });
+                
+                // Update count
+                document.getElementById('collectedCountMini').textContent = count;
+                
+                // Update welcome message based on progress
+                const welcomeMsg = document.getElementById('welcomeMessage');
+                if (count === 8) {
+                    welcomeMsg.innerHTML = '🏆 AMAZING! You collected ALL 8 hearts! ❤️';
+                } else if (count >= 4) {
+                    welcomeMsg.innerHTML = '🎉 Great progress! You unlocked secret letters!';
+                }
+                
+                return true; // User has progress
+            }
+            return false; // No progress
+        }
+        
+        // ===== ENVELOPE CLICK HANDLER =====
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const progressSummary = document.getElementById('progressSummary');
+            const secretMessage = document.getElementById('secretMessage');
+            
+            // Check if user has progress
+            const hasProgress = loadUserProgress();
+            
+            // Simply hide envelope (no animation)
+            envelope.style.display = 'none';
+            
+            // STEP 1: If user has progress, show ONLY progress summary
+            if (hasProgress) {
+                progressSummary.style.display = 'block';
+                setTimeout(() => {
+                    progressSummary.style.opacity = '1';
+                    progressSummary.classList.add('show');
+                }, 100);
+                
+                // Hide the secret message completely
+                secretMessage.style.display = 'none';
+            } 
+            // STEP 2: If no progress, go straight to secret message (password entry)
+            else {
+                secretMessage.style.display = 'block';
+                setTimeout(() => {
+                    secretMessage.classList.add('show');
+                    document.getElementById('mainPassword').focus();
+                }, 100);
+                
+                // Hide the progress summary completely
+                progressSummary.style.display = 'none';
+            }
+        }
+        
+        // ===== GO TO CALENDAR =====
+        function goToCalendar() {
+            window.location.href = 'calendar.html';
+        }
+        
+        // ===== CHECK MAIN PASSWORD (from secret message) =====
+        function checkMainPassword() {
+            const password = document.getElementById('mainPassword').value;
+            const errorElement = document.getElementById('mainError');
+            
+            // PASSWORD: "Moottii" (as in your script.js)
+            if (password === "Moottii") {
+                errorElement.textContent = "";
+                errorElement.style.color = "#4CAF50";
+                errorElement.innerHTML = '❤️ Welcome, my love! ❤️';
+                
+                // Success animation
+                document.querySelector('.password-input-romantic').classList.add('success');
+                
+                // Redirect to calendar page
+                setTimeout(() => {
+                    window.location.href = "calendar.html";
+                }, 1500);
+            } else {
+                errorElement.textContent = "That's not our special word. Try again, my love.";
+                errorElement.style.color = "#ff4081";
+                
+                // Shake animation
+                const input = document.getElementById('mainPassword');
+                input.classList.add('shake');
+                setTimeout(() => {
+                    input.classList.remove('shake');
+                }, 500);
+                
+                // Clear input
+                input.value = "";
+                input.focus();
+            }
+        }
+        
+        // ===== CHECK PASSWORD FROM PROGRESS SUMMARY =====
+        function checkProgressPassword() {
+            const password = document.getElementById('progressPassword').value;
+            const errorElement = document.getElementById('progressError');
+            
+            if (password === "Moottii") {
+                errorElement.textContent = "";
+                errorElement.style.color = "#4CAF50";
+                errorElement.innerHTML = '❤️ Welcome back, my love! ❤️';
+                
+                // Redirect to calendar page
+                setTimeout(() => {
+                    window.location.href = "calendar.html";
+                }, 1000);
+            } else {
+                errorElement.textContent = "That's not our special word. Try again!";
+                errorElement.style.color = "#ff4081";
+                
+                const input = document.getElementById('progressPassword');
+                input.value = "";
+                input.focus();
+            }
+        }
+        
+        // ===== INITIALIZE PAGE =====
+        document.addEventListener('DOMContentLoaded', () => {
+            createBackgroundHearts();
+            
+            // Pre-load user progress (but don't show it yet)
+            loadUserProgress();
+            
+            // Enter key support for passwords
+            document.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    const mainPasswordInput = document.getElementById('mainPassword');
+                    const progressPasswordInput = document.getElementById('progressPassword');
+                    
+                    if (mainPasswordInput && mainPasswordInput === document.activeElement) {
+                        checkMainPassword();
+                    }
+                    
+                    if (progressPasswordInput && progressPasswordInput === document.activeElement) {
+                        checkProgressPassword();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
